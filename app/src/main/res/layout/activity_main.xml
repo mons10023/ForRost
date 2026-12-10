@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#141B41">
+
+    <ScrollView
+        android:id="@+id/mainScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingStart="9dp"
+        android:paddingEnd="9dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Compact header: primary resource on the left, production summary on the right. -->
+            <LinearLayout
+                android:id="@+id/progressCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="7dp"
+                android:paddingBottom="7dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/titleText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ФОРМУЛА РОСТА"
+                        android:textColor="#AEB4D4"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/progressLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="ЭНЕРГИЯ"
+                        android:textColor="#C9A6FF"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/statsText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="#F038FF"
+                        android:textSize="26sp"
+                        android:includeFontPadding="false"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="end|center_vertical"
+                    android:paddingStart="8dp">
+
+                    <TextView
+                        android:id="@+id/passiveText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxWidth="150dp"
+                        android:maxLines="2"
+                        android:ellipsize="end"
+                        android:gravity="end"
+                        android:text="+0/сек · ×1"
+                        android:textColor="#D9DDF5"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/subtitleText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        android:text="7 клеток · цифры 0–1"
+                        android:textColor="#AEB4D4"
+                        android:textSize="9sp" />
+
+                    <TextView
+                        android:id="@+id/bestText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        android:text="Лучшая формула: —"
+                        android:textColor="#D9DDF5"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/calculatorCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/calculatorLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="СОБЕРИ ФОРМУЛУ"
+                    android:textColor="#C9A6FF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/instructionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="КЛЕТКА → ЗНАК → СОСЕДНЯЯ КЛЕТКА"
+                    android:textColor="#AEB4D4"
+                    android:textSize="9sp" />
+
+                <RadioGroup
+                    android:id="@+id/gameModeGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <RadioButton
+                        android:id="@+id/modeFree"
+                        android:layout_width="0dp"
+                        android:layout_height="32dp"
+                        android:layout_weight="1"
+                        android:buttonTint="#F038FF"
+                        android:checked="true"
+                        android:gravity="center_vertical"
+                        android:paddingStart="2dp"
+                        android:text="Свободный"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp" />
+
+                    <RadioButton
+                        android:id="@+id/modeTasks"
+                        android:layout_width="0dp"
+                        android:layout_height="32dp"
+                        android:layout_weight="1"
+                        android:buttonTint="#F038FF"
+                        android:gravity="center_vertical"
+                        android:paddingStart="2dp"
+                        android:text="Задания"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp" />
+
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/modeInfoText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:visibility="gone"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textColor="#D9DDF5"
+                    android:textSize="9sp" />
+
+                <FrameLayout
+                    android:id="@+id/hexGridFrame"
+                    android:layout_width="match_parent"
+                    android:layout_height="226dp"
+                    android:layout_marginTop="3dp"
+                    android:background="#19234B"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:padding="2dp">
+
+                    <com.example.formularosta.HexGridView
+                        android:id="@+id/hexGridView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:elevation="2dp" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/operationLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="ВЫБЕРИ ОПЕРАЦИЮ"
+                    android:textColor="#C9A6FF"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="2dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/operationMinus"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="2dp"
+                        android:background="@drawable/bg_key_operator"
+                        android:gravity="center"
+                        android:includeFontPadding="true"
+                        android:text="−"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold" 
+                        android:textAlignment="center" 
+                        android:fontFamily="sans-serif-medium" 
+                        android:padding="0dp" 
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:id="@+id/operationPlus"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:background="@drawable/bg_key_operator"
+                        android:gravity="center"
+                        android:includeFontPadding="true"
+                        android:text="+"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold" 
+                        android:textAlignment="center" 
+                        android:fontFamily="sans-serif-medium" 
+                        android:padding="0dp" 
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:id="@+id/operationMultiply"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:background="@drawable/bg_key_operator"
+                        android:gravity="center"
+                        android:includeFontPadding="true"
+                        android:text="×"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold" 
+                        android:textAlignment="center" 
+                        android:fontFamily="sans-serif-medium" 
+                        android:padding="0dp" 
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:id="@+id/operationDivide"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:background="@drawable/bg_key_operator"
+                        android:gravity="center"
+                        android:includeFontPadding="true"
+                        android:text="÷"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold" 
+                        android:textAlignment="center" 
+                        android:fontFamily="sans-serif-medium" 
+                        android:padding="0dp" 
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:id="@+id/operationPower"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:background="@drawable/bg_key_operator"
+                        android:gravity="center"
+                        android:text="x²"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textAlignment="center"
+                        android:includeFontPadding="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:padding="0dp"
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:id="@+id/operationRoot"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="2dp"
+                        android:background="@drawable/bg_key_operator"
+                        android:gravity="center"
+                        android:text="√"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textAlignment="center"
+                        android:includeFontPadding="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:padding="0dp"
+                        android:singleLine="true" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/expressionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="13dp"
+                    android:background="@drawable/bg_expression"
+                    android:gravity="center"
+                    android:minHeight="38dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:padding="6dp"
+                    android:text="Выбери первую клетку"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- Undo, clear and run stay together directly under the formula. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/buttonUndo"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1.0"
+                        android:layout_marginEnd="3dp"
+                        android:background="@drawable/bg_button"
+                        android:backgroundTint="@null"
+                        android:stateListAnimator="@null"
+                        android:insetLeft="0dp"
+                        android:insetRight="0dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
+                        android:includeFontPadding="true"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:maxLines="1"
+                        android:ellipsize="none"
+                        android:text="Отменить"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp" />
+
+                    <Button
+                        android:id="@+id/buttonClear"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1.0"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="@drawable/bg_button"
+                        android:backgroundTint="@null"
+                        android:stateListAnimator="@null"
+                        android:insetLeft="0dp"
+                        android:insetRight="0dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
+                        android:includeFontPadding="true"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:maxLines="1"
+                        android:ellipsize="none"
+                        android:text="Очистить"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp" />
+
+                    <Button
+                        android:id="@+id/buttonCalculate"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1.7"
+                        android:layout_marginStart="3dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:backgroundTint="@null"
+                        android:stateListAnimator="@null"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:includeFontPadding="true"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:paddingStart="3dp"
+                        android:paddingEnd="3dp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
+                        android:text="ЗАПУСТИТЬ"
+                        android:textAllCaps="false"
+                        android:textColor="#141B41"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/messageCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/messageLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="РЕЗУЛЬТАТ ФОРМУЛЫ"
+                        android:textColor="#C9A6FF"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/messageText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:minHeight="38dp"
+                        android:gravity="center_vertical"
+                        android:maxLines="2"
+                        android:ellipsize="end"
+                        android:text="Здесь появится результат вычисления."
+                        android:textColor="#D9DDF5"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="3dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="2dp">
+
+        <LinearLayout
+            android:id="@+id/tabSettings"
+            style="@style/BottomTab"
+            android:contentDescription="Настройки">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_tab_settings"
+                android:tint="#F038FF" />
+            <TextView
+                android:id="@+id/tabSettingsLabel"
+                style="@style/BottomTabLabel"
+                android:text="Настройки" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabTree"
+            style="@style/BottomTab"
+            android:contentDescription="Дерево">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_tab_tree"
+                android:tint="#F038FF" />
+            <TextView
+                android:id="@+id/tabTreeLabel"
+                style="@style/BottomTabLabel"
+                android:text="Дерево" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabAchievements"
+            style="@style/BottomTab"
+            android:contentDescription="Достижения">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_tab_achievements"
+                android:tint="#F038FF" />
+            <TextView
+                android:id="@+id/tabAchievementsLabel"
+                style="@style/BottomTabLabel"
+                android:text="Достижения" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabMore"
+            style="@style/BottomTab"
+            android:contentDescription="Лаборатории">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_tab_labs"
+                android:tint="#F038FF" />
+            <TextView
+                android:id="@+id/tabMoreLabel"
+                style="@style/BottomTabLabel"
+                android:text="Лаборатории" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabHelp"
+            style="@style/BottomTab"
+            android:contentDescription="Помощь">
+            <TextView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:gravity="center"
+                android:text="?"
+                android:textColor="#F038FF"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tabHelpLabel"
+                style="@style/BottomTabLabel"
+                android:text="Помощь" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

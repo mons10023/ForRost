@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splashRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp"
+    android:background="#141B41">
+    <ImageView android:layout_width="112dp" android:layout_height="112dp" android:src="@drawable/ic_app_growth" android:contentDescription="Formula Growth" />
+    <TextView android:id="@+id/splashTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:gravity="center" android:text="ФОРМУЛА РОСТА" android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold" />
+    <TextView android:id="@+id/splashLoadingText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:gravity="center" android:text="Загружаем твою формулу…" android:textColor="#F038FF" android:textSize="16sp" />
+    <ProgressBar android:id="@+id/splashProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginTop="16dp" android:max="100" android:progress="0" android:progressTint="#F038FF" android:progressBackgroundTint="#303A70" />
+    <TextView android:id="@+id/splashTipText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="42dp" android:gravity="center" android:text="СОВЕТ: улучшения открывают новые способы составлять формулы." android:textColor="#AEB4D4" android:textSize="13sp" />
+</LinearLayout>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/upgradesRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#141B41"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@+id/upgradesTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="МАСТЕРСКАЯ УЛУЧШЕНИЙ" android:textColor="#FFFFFF" android:textSize="23sp" android:textStyle="bold" />
+        <TextView android:id="@+id/upgradesEnergyText" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="8dp" android:paddingBottom="14dp" android:text="Энергия: 0" android:textColor="#F038FF" android:textSize="17sp" android:textStyle="bold" />
+        <TextView android:id="@+id/upgradeInfoText" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#C9A6FF" android:textSize="12sp" android:paddingBottom="6dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="12dp">
+            <TextView android:id="@+id/digitCategoryTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ЦИФРЫ И РАЗМЕР ЧИСЕЛ" android:textColor="#F038FF" android:textStyle="bold" android:textSize="12sp" />
+            <TextView android:id="@+id/digitCategoryDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="5dp" android:text="Открывай новые цифры и увеличивай длину чисел." android:textColor="#D9DDF5" android:textSize="12sp" />
+            <TextView android:id="@+id/digitUpgradeTitle" style="@style/UpgradeTitle" android:text="Следующая цифра" />
+            <TextView android:id="@+id/digitUpgradeDescription" style="@style/UpgradeDescription" android:text="Открывает новую цифру." />
+            <Button android:id="@+id/btnBuyDigit" style="@style/UpgradeBuyButton" android:text="КУПИТЬ" />
+            <TextView android:id="@+id/lengthUpgradeTitle" style="@style/UpgradeTitle" android:text="Дополнительный разряд" />
+            <TextView android:id="@+id/lengthUpgradeDescription" style="@style/UpgradeDescription" android:text="Увеличивает длину чисел." />
+            <Button android:id="@+id/btnBuyLength" style="@style/UpgradeBuyButton" android:text="КУПИТЬ" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="12dp">
+            <TextView android:id="@+id/mathCategoryTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="НОВЫЕ МАТЕМАТИЧЕСКИЕ ВОЗМОЖНОСТИ" android:textColor="#F038FF" android:textStyle="bold" android:textSize="12sp" />
+            <TextView android:id="@+id/mathCategoryDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="5dp" android:text="Открывай операции и скобки." android:textColor="#D9DDF5" android:textSize="12sp" />
+            <TextView android:id="@+id/multiplyUpgradeTitle" style="@style/UpgradeTitle" android:text="Умножение" />
+            <TextView android:id="@+id/multiplyUpgradeDescription" style="@style/UpgradeDescription" android:text="Открывает операцию умножения." />
+            <Button android:id="@+id/btnBuyMultiply" style="@style/UpgradeBuyButton" android:text="КУПИТЬ" />
+            <TextView android:id="@+id/divideUpgradeTitle" style="@style/UpgradeTitle" android:text="Деление" />
+            <TextView android:id="@+id/divideUpgradeDescription" style="@style/UpgradeDescription" android:text="Открывает операцию деления." />
+            <Button android:id="@+id/btnBuyDivide" style="@style/UpgradeBuyButton" android:text="КУПИТЬ" />
+            <TextView android:id="@+id/bracketsUpgradeTitle" style="@style/UpgradeTitle" android:text="Скобки" />
+            <TextView android:id="@+id/bracketsUpgradeDescription" style="@style/UpgradeDescription" android:text="Позволяет менять порядок вычислений." />
+            <Button android:id="@+id/btnBuyBrackets" style="@style/UpgradeBuyButton" android:text="КУПИТЬ" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="12dp">
+            <TextView android:id="@+id/economyCategoryTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ЭКОНОМИКА И ПРОИЗВОДСТВО" android:textColor="#F038FF" android:textStyle="bold" android:textSize="12sp" />
+            <TextView android:id="@+id/economyCategoryDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="5dp" android:text="Увеличивай награды и пассивный доход." android:textColor="#D9DDF5" android:textSize="12sp" />
+            <TextView android:id="@+id/powerUpgradeTitle" style="@style/UpgradeTitle" android:text="Усилитель формул" />
+            <TextView android:id="@+id/powerUpgradeDescription" style="@style/UpgradeDescription" android:text="Увеличивает множитель награды." />
+            <Button android:id="@+id/btnBuyPower" style="@style/UpgradeBuyButton" android:text="КУПИТЬ" />
+            <TextView android:id="@+id/autoUpgradeTitle" style="@style/UpgradeTitle" android:text="Автогенератор" />
+            <TextView android:id="@+id/autoUpgradeDescription" style="@style/UpgradeDescription" android:text="Производит энергию каждую секунду." />
+            <Button android:id="@+id/btnBuyAuto" style="@style/UpgradeBuyButton" android:text="КУПИТЬ" />
+            <TextView android:id="@+id/generatorUpgradeTitle" style="@style/UpgradeTitle" android:text="Турбогенератор" />
+            <TextView android:id="@+id/generatorUpgradeDescription" style="@style/UpgradeDescription" android:text="Усиливает пассивное производство." />
+            <Button android:id="@+id/btnBuyGenerator" style="@style/UpgradeBuyButton" android:text="КУПИТЬ" />
+            <TextView android:id="@+id/bonusUpgradeTitle" style="@style/UpgradeTitle" android:text="Бонус за сложность" />
+            <TextView android:id="@+id/bonusUpgradeDescription" style="@style/UpgradeDescription" android:text="Дополнительная энергия за операции." />
+            <Button android:id="@+id/btnBuyBonus" style="@style/UpgradeBuyButton" android:text="КУПИТЬ" />
+        </LinearLayout>
+        <Button android:id="@+id/upgradesBackButton" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="16dp" android:background="@drawable/bg_button_primary" android:text="НАЗАД К ИГРЕ" android:textAllCaps="false" android:textColor="#141B41" android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>
