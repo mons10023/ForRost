@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <application
+        android:name=".FormulaRostaApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -11,17 +12,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FormulaRosta">
 
-        <activity android:name=".SettingsActivity" android:exported="false" />
-        <activity android:name=".TreeActivity" android:exported="false" />
-        <activity android:name=".HelpActivity" android:exported="false" />
-        <activity android:name=".UpgradesActivity" android:exported="false" />
-        <activity android:name=".AchievementsActivity" android:exported="false" />
-        <activity android:name=".LaboratoriesActivity" android:exported="false" />
-        <activity android:name=".LaboratoryActivity" android:exported="false" />
-        <activity android:name=".MultiplicationTrialsActivity" android:exported="false" />
-        <activity android:name=".MainActivity" android:exported="false" />
-        <activity android:name=".NumberFormatActivity" android:exported="false" />
-        <activity android:name=".SplashActivity" android:exported="true">
+        <activity android:name=".presentation.settings.SettingsActivity" android:exported="false" />
+        <activity android:name=".presentation.tree.TreeActivity" android:exported="false" />
+        <activity android:name=".presentation.help.HelpActivity" android:exported="false" />
+        <activity android:name=".presentation.legacy.UpgradesActivity" android:exported="false" />
+        <activity android:name=".presentation.achievements.AchievementsActivity" android:exported="false" />
+        <activity android:name=".presentation.laboratories.LaboratoriesActivity" android:exported="false" />
+        <activity android:name=".presentation.laboratory.LaboratoryActivity" android:exported="false" />
+        <activity android:name=".presentation.trials.MultiplicationTrialsActivity" android:exported="false" />
+        <activity android:name=".presentation.main.MainActivity" android:exported="false" />
+        <activity android:name=".presentation.settings.NumberFormatActivity" android:exported="false" />
+        <activity android:name=".presentation.splash.SplashActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
