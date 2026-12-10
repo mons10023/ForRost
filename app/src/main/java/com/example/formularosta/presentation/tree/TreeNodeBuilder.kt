@@ -610,7 +610,8 @@ internal class TreeNodeBuilder(
     ) = TreeNode(id, title, x, y, shape, state, "", accent, parentIds)
 
     companion object {
-        val MULTIPLICATION_OPERATION_COST: BigDecimal = BigDecimal("100")
+        // Снижено для более быстрого доступа к умножению после первого престижа.
+        val MULTIPLICATION_OPERATION_COST: BigDecimal = BigDecimal("5")
         val POWERS_OPERATION_COST: BigDecimal = BigDecimal("2500")
         val ROOTS_OPERATION_COST: BigDecimal = BigDecimal("5000")
 

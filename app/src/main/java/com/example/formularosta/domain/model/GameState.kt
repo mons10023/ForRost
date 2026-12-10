@@ -125,8 +125,9 @@ data class GameState(
     }
 
     companion object {
-        val PRESTIGE_ENERGY_COST: BigDecimal = BigDecimal("256.00e308")
-        const val PRESTIGE_ENERGY_LABEL = "256.00e308"
+        // Порог первого престижа снижен, чтобы ветка умножения открывалась быстрее.
+        val PRESTIGE_ENERGY_COST: BigDecimal = BigDecimal("10000")
+        const val PRESTIGE_ENERGY_LABEL = "10 000"
         const val KEEP_PROGRESS_COST = 1_000L
         const val DIVISION_AUTOMATION_COST = 1_000_000L
         const val MAX_UPGRADE_COST = 1_000_000_000_000_000L
